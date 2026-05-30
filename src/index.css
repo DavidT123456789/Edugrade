@@ -1,0 +1,313 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap');
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-page: #f6f4ee; /* Premium slightly lighter warm-sand background for high-end workspace contrast and comfort */
+    --bg-color: #faf9f6; /* Elegant soft-ivory paper background for document previews */
+    --text-primary: #1c1917;
+    --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+}
+
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Playfair Display", ui-serif, Georgia, serif;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-variant-numeric: lining-nums;
+  letter-spacing: -0.02em;
+}
+
+::selection {
+  background-color: rgba(16, 185, 129, 0.2); /* orange-600 alpha */ 
+  color: #1c1917;
+}
+
+button:not(:disabled),
+[role="button"]:not(:disabled),
+select {
+  cursor: pointer;
+}
+
+/* Custom scrollbar for an elegant feel */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(168, 162, 158, 0.35); /* Stone-400 slightly lightened base with increased opacity for consistency override */
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  transition: background-color 0.2s ease;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(168, 162, 158, 0.55); 
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(168, 162, 158, 0.35) transparent;
+  }
+}
+
+/* Custom scrollbar for inner scrollable boxes */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(168, 162, 158, 0.3); /* Balanced light custom scrollbar */
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background-clip: padding-box;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(168, 162, 158, 0.5); 
+  border: 1px solid transparent;
+  background-clip: padding-box;
+}
+
+/* Hide scrollbar completely but allow scrolling */
+.hide-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+
+
+/* Glassmorphism utilities */
+.glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.glass-dark {
+  background: rgba(30, 30, 32, 0.75);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+}
+
+.shadow-ios {
+  box-shadow: 0 4px 24px -6px rgba(0, 0, 0, 0.05), 0 0 1px rgba(0, 0, 0, 0.1);
+}
+
+/* Unique design system source of truth for card layouts (iOS & Google 2026 style) */
+.premium-card {
+  background-color: #ffffff;
+  border-radius: 28px;
+  box-shadow: var(--shadow-sm); /* Keep the exact reference parameters from the other pages like Results */
+}
+
+.premium-card-item {
+  background-color: #ffffff;
+  border-radius: 24px;
+  box-shadow: var(--shadow-sm); /* Harmonized based on the results page standard */
+  transition: box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1), transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.premium-card-item:hover {
+  box-shadow: 0 4px 12px 0 rgba(0, 0, 0, 0.04); /* Subtly elegant lift, no border needed */
+}
+
+/* Drag & Drop dashed borders animations */
+.group:hover .border-dashed {
+  border-color: #44403c; /* stone-700 */
+  background-color: rgba(68, 64, 60, 0.03); /* stone-700 with opacity */
+}
+
+@keyframes slideDownAndFade {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideLeftAndFade {
+  from { opacity: 0; transform: translateX(4px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideUpAndFade {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideRightAndFade {
+  from { opacity: 0; transform: translateX(-4px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+[data-state='delayed-open'][data-side='top'] {
+  animation: slideDownAndFade 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+[data-state='delayed-open'][data-side='right'] {
+  animation: slideLeftAndFade 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+[data-state='delayed-open'][data-side='bottom'] {
+  animation: slideUpAndFade 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+[data-state='delayed-open'][data-side='left'] {
+  animation: slideRightAndFade 300ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Disable focus ring on charts */
+.recharts-wrapper, 
+.recharts-surface, 
+.recharts-responsive-container,
+.recharts-wrapper * {
+  outline: none !important;
+}
+
+@media print {
+  @page {
+    margin: 1.5cm;
+    size: A4;
+  }
+  
+  body {
+    background-color: white !important;
+    color: black !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  
+  nav, header, button, .shadow-ios, .glass, .glass-dark,
+  [role="tooltip"], .animate-pulse, .overflow-y-auto {
+    box-shadow: none !important;
+    overflow: visible !important;
+  }
+  
+  /* Hide navigation, buttons and side panels */
+  .print-hide {
+    display: none !important;
+  }
+  
+  /* Ensure main content takes full width */
+  .print-full-width {
+    width: 100% !important;
+    min-width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+  }
+  
+  /* Avoid page breaks inside assessment cards */
+  .print-avoid-break {
+    page-break-inside: avoid;
+    break-inside: avoid;
+  }
+  
+  /* Advanced absolute scoping for clean handouts */
+  body * {
+    visibility: hidden;
+  }
+  #printable-student-report, #printable-student-report * {
+    visibility: visible;
+    print-color-adjust: exact !important;
+    -webkit-print-color-adjust: exact !important;
+  }
+  #printable-student-report {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0px !important;
+    box-shadow: none !important;
+    border: none !important;
+    background: white !important;
+  }
+}
+
+/* Beautiful styling for AI-detected student answers inside copy transcribers */
+.student-answer {
+  background-color: rgba(245, 158, 11, 0.08); /* Sophisticated light amber background */
+  color: #c2410c; /* Deep Amber-700/800 for legibility */
+  border-bottom: 2px dashed rgba(245, 158, 11, 0.45);
+  padding: 1px 4px;
+  margin: 0 1px;
+  border-radius: 4px;
+  font-weight: 500;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  display: inline;
+}
+
+.student-answer:hover {
+  background-color: rgba(245, 158, 11, 0.14);
+  border-bottom-style: solid;
+  cursor: help;
+}
+
+/* Masquage sécurisé pour éviter l'ouverture de la modale "Enregistrer le mot de passe" du navigateur */
+.mask-security {
+  -webkit-text-security: disc !important;
+  text-security: disc !important;
+}
+
+/* Elegant high-fidelity shimmer animation for progress bars */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-shimmer {
+  background-size: 200% 100%;
+  animation: shimmer 3s infinite linear;
+}
+
+/* Fix Framer Motion layout translation black bar artifact by using separate borders and hardware accelerated solid rows */
+table.border-separate {
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+}
+
+table.border-separate th {
+  border-bottom: 1.5px solid #e7e5e4; /* stone-200 equivalent bottom border for table header cells */
+}
+
+table.border-separate td {
+  border-bottom: 1px solid #f5f5f4; /* stone-100 equivalent bottom border for table rows */
+}
+
+/* Ensure animating rows are opaque, hardware-accelerated, and cleanly isolated during translates */
+.motion-tr-sortable {
+  background-color: #ffffff !important;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+
+
+

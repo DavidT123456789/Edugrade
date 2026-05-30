@@ -1,0 +1,8 @@
+{
+  "name": "Remix: EduGrade : Correcteur Auto V10.5",
+  "description": "Correction automatisée de devoirs avec l\u0027IA. Créez un barème intelligent et corrigez des lots de devoirs rapidement.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
